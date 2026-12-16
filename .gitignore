@@ -1,0 +1,23 @@
+# Organizer data stays out of this public repository (see data/README.md)
+data/*
+!data/README.md
+
+# Backtest predictions, fitted models and other generated files
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

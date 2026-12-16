@@ -1,0 +1,3 @@
+# 50/50 average of the current model and its fuel-relative version (December 2026 review).
+kind: average
+members: [blend_recent_50, fuel_relative_blend]

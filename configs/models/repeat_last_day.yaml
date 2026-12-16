@@ -1,0 +1,2 @@
+# Baseline: the last training day's 24 prices, used for both forecast days.
+kind: repeat_last_day

@@ -1,0 +1,22 @@
+# Contest rules and evaluation settings shared by every model.
+
+contest:
+  forecast_days: 2                 # each task forecasts 48 hours
+  interval_alpha: 0.10             # 90% prediction intervals
+  extreme_quantiles: [0.05, 0.95]  # extreme-hour thresholds from the previous week's prices
+  threshold_window_hours: 168      # "the preceding week"
+
+intervals:
+  calibration_tasks: 42            # past tasks whose absolute errors set the interval width
+  block_hours: 6                   # errors are grouped by forecast day and 6-hour block
+  min_group_size: 48               # smaller groups fall back to all recent errors
+  initial_half_width: 1.5          # used only before any error has been recorded
+
+backtest:
+  first_origin_day: 420            # week 61, Sunday
+  last_origin_day: 726             # week 104, Sunday
+  origin_stride_days: 2            # one 48-hour task every second day
+  report_windows:                  # inclusive week ranges, by the week of each task's first day
+    selection: [65, 84]
+    evaluation: [85, 104]
+    recent: [97, 104]

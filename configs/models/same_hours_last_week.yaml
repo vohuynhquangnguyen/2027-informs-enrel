@@ -1,0 +1,2 @@
+# Baseline: the prices at the same hours one week before each forecast day.
+kind: same_hours_last_week

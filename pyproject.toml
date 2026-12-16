@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enrel"
+version = "0.1.0"
+description = "Two-day-ahead LMP point and interval forecasts for the INFORMS ENRE 2026-27 Energy Analytics Challenge"
+readme = "README.md"
+requires-python = ">=3.12"
+# Exact versions used for the recorded backtests. XGBoost results also depend on the
+# operating system, so scores can differ slightly between Windows and Linux/macOS.
+dependencies = [
+    "numpy==2.3.5",
+    "pandas==3.0.1",
+    "scipy==1.18.1",
+    "scikit-learn==1.6.1",
+    "xgboost==3.0.2",
+    "threadpoolctl==3.6.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab", "ipywidgets", "matplotlib", "seaborn", "statsmodels"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
